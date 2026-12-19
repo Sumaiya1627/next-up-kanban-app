@@ -23,5 +23,5 @@ export function getAuthErrorMessage(error: unknown): string {
     return 'This password reset link is invalid or has expired.'
   }
 
-  return message
+  return 'Something went wrong. Please try again.'
 }

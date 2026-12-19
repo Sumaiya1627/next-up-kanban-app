@@ -12,10 +12,10 @@ export function ConfirmDialog({ open, title, description, confirmLabel = 'Delete
   return (
     <Modal open={open} title={title} onClose={onCancel} size="max-w-md">
       <div className="p-5 sm:p-6">
-        <p className="text-sm leading-6 text-slate-600">{description}</p>
+        <p className="text-sm leading-6 text-[#F5D5E0]/70">{description}</p>
         <div className="mt-6 flex justify-end gap-3">
-          <button type="button" onClick={onCancel} className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-          <button type="button" onClick={onConfirm} disabled={busy} className="rounded-xl bg-[#F5B69E] px-4 py-2.5 text-sm font-semibold text-slate-900 disabled:opacity-60">
+          <button type="button" onClick={onCancel} className="rounded-xl border border-[#F5D5E0]/15 px-4 py-2.5 text-sm font-semibold text-[#F5D5E0] hover:bg-[#7B337E]">Cancel</button>
+          <button type="button" onClick={onConfirm} disabled={busy} className="rounded-xl bg-[#7B337E] px-4 py-2.5 text-sm font-semibold text-[#F5D5E0] disabled:opacity-60">
             {busy ? 'Working...' : confirmLabel}
           </button>
         </div>

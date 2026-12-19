@@ -39,20 +39,14 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthLayout>
-      <div className="w-full max-w-md">
-        <div className="mb-8 lg:hidden">
-          <div className="mb-6 flex items-center gap-3">
-            <div className="grid h-9 w-9 place-items-center rounded-lg bg-[#8DB9F0] text-base font-bold text-slate-900">T</div>
-            <span className="text-lg font-semibold">TaskFlow</span>
-          </div>
-        </div>
-        <h2 className="text-3xl font-semibold tracking-tight">Welcome back</h2>
-        <p className="mt-2 text-sm text-slate-500">Sign in to continue to your workspace.</p>
+    <AuthLayout variant="login">
+      <>
+        <h2 className="text-3xl font-medium tracking-tight text-[#F5D5E0]">Welcome back</h2>
+        <p className="mt-2 text-sm text-[#F5D5E0]/70">Sign in to continue to your workspace.</p>
 
         <form className="mt-8 space-y-5" onSubmit={handleSubmit} noValidate>
           {formError && (
-            <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div role="alert" className="rounded-lg border border-[#7B337E] bg-[#420D4B] px-4 py-3 text-sm text-[#F5D5E0]">
               {formError}
             </div>
           )}
@@ -76,35 +70,35 @@ export default function LoginPage() {
             error={errors.password}
           />
           <div className="flex items-center justify-between">
-            <label className="flex items-center gap-2 text-sm text-slate-600">
+            <label className="flex items-center gap-2 text-sm text-[#F5D5E0]/70">
               <input
                 type="checkbox"
                 checked={remember}
                 onChange={(event) => setRemember(event.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-[#8DB9F0] focus:ring-[#8DB9F0]"
+                className="h-4 w-4 rounded border-[#F5D5E0]/30 text-[#6667AB] focus:ring-[#6667AB]"
               />
               Remember me
             </label>
-            <Link to="/forgot-password" className="text-sm font-medium text-slate-700 hover:text-slate-900">
+            <Link to="/forgot-password" className="text-sm font-medium text-[#F5D5E0] hover:text-[#6667AB]">
               Forgot password?
             </Link>
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[#8DB9F0] px-4 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:brightness-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg bg-[#6667AB] px-4 py-3 text-sm font-semibold text-[#210635] transition hover:bg-[#F5D5E0] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? 'Signing in...' : 'Sign in'}
           </button>
         </form>
 
-        <p className="mt-7 text-center text-sm text-slate-500">
+        <p className="mt-7 text-center text-sm text-[#F5D5E0]/70">
           Don&apos;t have an account?{' '}
-          <Link to="/signup" className="font-semibold text-slate-800 hover:text-slate-950">
+          <Link to="/signup" className="font-semibold text-[#F5D5E0] hover:text-[#6667AB]">
             Create account
           </Link>
         </p>
-      </div>
+      </>
     </AuthLayout>
   )
 }

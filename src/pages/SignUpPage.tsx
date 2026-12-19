@@ -22,7 +22,9 @@ export default function SignUpPage() {
     setSuccess('')
 
     const nextErrors: Record<string, string> = {}
-    if (fullName.trim().length < 2) nextErrors.fullName = 'Enter your full name.'
+    if (fullName.trim().length < 2 || fullName.trim().length > 100) {
+      nextErrors.fullName = 'Enter a name between 2 and 100 characters.'
+    }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = 'Enter a valid email address.'
     if (password.length < 6) nextErrors.password = 'Password must be at least 6 characters.'
     if (confirmPassword !== password) nextErrors.confirmPassword = 'Passwords do not match.'
@@ -43,31 +45,27 @@ export default function SignUpPage() {
   }
 
   return (
-    <AuthLayout>
-      <div className="w-full max-w-md">
-        <div className="mb-8 lg:hidden">
-          <div className="mb-6 flex items-center gap-3">
-            <div className="grid h-9 w-9 place-items-center rounded-lg bg-[#8DB9F0] text-base font-bold text-slate-900">T</div>
-            <span className="text-lg font-semibold">TaskFlow</span>
-          </div>
-        </div>
-        <h2 className="text-3xl font-semibold tracking-tight">Create your account</h2>
-        <p className="mt-2 text-sm text-slate-500">Start organizing work in a calm, focused workspace.</p>
+    <AuthLayout variant="signup">
+      <>
+        <p className="script-accent text-5xl leading-none text-[#F5D5E0]">Welcome</p>
+        <h2 className="mt-5 text-3xl font-medium tracking-tight text-[#F5D5E0]">Create your NextUp account</h2>
+        <p className="mt-2 text-sm text-[#F5D5E0]/70">Start organizing work in a calm, focused workspace.</p>
 
         <form className="mt-8 space-y-5" onSubmit={handleSubmit} noValidate>
           {formError && (
-            <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div role="alert" className="rounded-lg border border-[#7B337E] bg-[#420D4B] px-4 py-3 text-sm text-[#F5D5E0]">
               {formError}
             </div>
           )}
           {success && (
-            <div role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+            <div role="status" className="rounded-lg border border-[#F5D5E0]/20 bg-[#420D4B] px-4 py-3 text-sm text-[#F5D5E0]">
               {success}
             </div>
           )}
           <AuthField
             id="signup-name"
             label="Full name"
+            maxLength={100}
             autoComplete="name"
             placeholder="Alex Morgan"
             value={fullName}
@@ -105,19 +103,19 @@ export default function SignUpPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[#8DB9F0] px-4 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:brightness-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg bg-[#6667AB] px-4 py-3 text-sm font-semibold text-[#210635] transition hover:bg-[#F5D5E0] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? 'Creating account...' : 'Create account'}
           </button>
         </form>
 
-        <p className="mt-7 text-center text-sm text-slate-500">
+        <p className="mt-7 text-center text-sm text-[#F5D5E0]/70">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-slate-800 hover:text-slate-950">
+          <Link to="/login" className="font-semibold text-[#F5D5E0] hover:text-[#6667AB]">
             Sign in
           </Link>
         </p>
-      </div>
+      </>
     </AuthLayout>
   )
 }

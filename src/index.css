@@ -1,7 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --midnight-violet: #210635;
+  --deep-aubergine: #420D4B;
+  --medium-plum: #7B337E;
+  --periwinkle: #6667AB;
+  --soft-blush: #F5D5E0;
+  color-scheme: dark;
+  font-family: Manrope, "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -12,6 +18,8 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: var(--midnight-violet);
+  color: var(--soft-blush);
 }
 
 button,
@@ -19,26 +27,166 @@ input {
   font: inherit;
 }
 
+button,
+a,
+select,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-canvas {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--midnight-violet);
+  color: var(--soft-blush);
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+.calendar-glass {
+  background: rgba(66, 13, 75, .78);
+  border: 1px solid rgba(245, 213, 224, .16);
+  box-shadow: 0 18px 44px rgba(33, 6, 53, .18);
+  backdrop-filter: blur(14px);
+  transition: background-color 280ms ease, border-color 280ms ease;
+}
+
+.calendar-day {
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.calendar-day:hover {
+  background: rgba(102, 103, 171, .24);
+}
+
+.calendar-day-selected {
+  background: #6667AB;
+  color: #210635;
+  border: 1px solid #6667AB;
+}
+
+.calendar-day-today {
+  box-shadow: inset 0 0 0 2px #F5D5E0;
+}
+
+@keyframes drawerEnter {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.mobile-drawer-enter {
+  animation: drawerEnter 220ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.app-canvas::before {
+  content: "";
+  position: fixed;
+  inset: -28px;
+  z-index: -2;
+  background-image: var(--app-background-image);
+  background-size: cover;
+  background-position: center 72%;
+  filter: blur(4px) saturate(.72);
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.app-canvas::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(33, 6, 53, .62);
+  pointer-events: none;
+}
+
+.script-accent {
+  font-family: "Segoe Script", "Brush Script MT", Caveat, cursive;
+  font-weight: 400;
+}
+
+.cursor-companion {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 80;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--soft-blush);
+  box-shadow: 0 5px 14px rgba(33, 6, 53, .32);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor-companion__ear {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px 6px 2px 6px;
+  background: var(--soft-blush);
+  transform: rotate(45deg);
+}
+
+.cursor-companion__ear--left { left: 1px; }
+.cursor-companion__ear--right { right: 1px; }
+
+.cursor-companion__eye {
+  position: absolute;
+  top: 8px;
+  width: 3px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--midnight-violet);
+}
+
+.cursor-companion__eye--left { left: 5px; }
+.cursor-companion__eye--right { right: 5px; }
+
+.cursor-companion__nose {
+  position: absolute;
+  left: 9.5px;
+  top: 13px;
+  width: 3px;
+  height: 2.5px;
+  border-radius: 50% 50% 60% 60%;
+  background: var(--medium-plum);
+}
+
+.cursor-companion__mouth {
+  position: absolute;
+  left: 8px;
+  top: 16px;
+  width: 6px;
+  height: 3px;
+  border-bottom: 1px solid var(--midnight-violet);
+  border-radius: 50%;
+}
+
 .page-enter {
   animation: pageEnter 280ms ease-out both;
 }
 
 .card-enter {
-  transition: transform 220ms ease, box-shadow 220ms ease;
+  transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease;
 }
 
 .card-enter:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
+  border-color: var(--periwinkle);
 }
 
 .task-card {
-  transition: transform 220ms ease, box-shadow 220ms ease, opacity 180ms ease;
+  transition: transform 220ms ease, border-color 220ms ease, opacity 180ms ease;
 }
 
 .task-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  border-color: var(--periwinkle);
 }
 
 .sidebar-link {
@@ -58,9 +206,8 @@ input {
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #E9E8F8 25%, #f5f5fa 50%, #E9E8F8 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
+  background: var(--medium-plum);
+  animation: pulseSoft 1.4s ease-in-out infinite;
 }
 
 @keyframes pageEnter {
@@ -82,8 +229,8 @@ input {
   from { width: 0; }
 }
 
-@keyframes shimmer {
-  to { background-position: -200% 0; }
+@keyframes pulseSoft {
+  50% { opacity: .62; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -92,5 +239,12 @@ input {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  .cursor-companion { display: none; }
+  .app-canvas::before {
+    background-position: center 65%;
   }
 }

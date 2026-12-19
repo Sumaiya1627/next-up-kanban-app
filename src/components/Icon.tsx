@@ -18,6 +18,7 @@ export function Icon({ name, className = 'h-5 w-5' }: IconProps) {
     arrow: <path d="m9 18 6-6-6-6"/>,
     logout: <><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"/></>,
     trash: <><path d="M3 6h18M8 6V3h8v3M19 6l-1 15H6L5 6M10 10v7M14 10v7"/></>,
+    edit: <><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></>,
   }
 
   return (

@@ -25,8 +25,8 @@ export function PublicRoute() {
 
 export function LoadingScreen() {
   return (
-    <div className="grid min-h-screen place-items-center bg-slate-50">
-      <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-[#8DB9F0]" />
+    <div className="grid min-h-screen place-items-center bg-[#210635]">
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#420D4B] border-t-[#6667AB]" />
     </div>
   )
 }

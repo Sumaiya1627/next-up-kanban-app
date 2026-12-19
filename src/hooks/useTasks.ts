@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
+import { getTaskErrorMessage } from '../lib/taskErrors'
 import { useAuth } from '../auth/AuthContext'
 import type { Task, TaskInput } from '../types/task'
 
@@ -19,7 +20,7 @@ export function useTasks() {
       .eq('user_id', user.id)
       .order('created_at', { ascending: false })
 
-    if (requestError) setError(requestError.message)
+    if (requestError) setError(getTaskErrorMessage(requestError, 'load'))
     else setTasks((data ?? []) as Task[])
     setLoading(false)
   }, [user])
@@ -59,15 +60,6 @@ export function useTasks() {
       category: input.category.trim() || null,
     }
 
-    console.debug('[tasks] Inserting task', {
-      sessionExists: true,
-      userId: payload.user_id,
-      userIdMatchesAuthContext: payload.user_id === user.id,
-      columns: Object.keys(payload),
-      status: payload.status,
-      priority: payload.priority,
-    })
-
     const insertTask = () => supabase
       .from('tasks')
       .insert(payload)
@@ -76,15 +68,8 @@ export function useTasks() {
 
     let result = await insertTask()
     if (result.error && /jwt expired/i.test(result.error.message)) {
-      console.warn('[tasks] Supabase rejected an expired JWT; refreshing the session and retrying once.')
       const { data: refreshedData, error: refreshError } = await supabase.auth.refreshSession()
-      if (refreshError) {
-        console.error('[tasks] Could not refresh the expired session', {
-          message: refreshError.message,
-          code: refreshError.code,
-        })
-        throw refreshError
-      }
+      if (refreshError) throw refreshError
       if (!refreshedData.session?.user) {
         throw new Error('Your session expired and could not be refreshed. Sign in again before creating a task.')
       }
@@ -95,15 +80,7 @@ export function useTasks() {
     }
 
     const { data, error: requestError } = result
-    if (requestError) {
-      console.error('[tasks] Supabase task insert failed', {
-        message: requestError.message,
-        code: requestError.code,
-        details: requestError.details,
-        hint: requestError.hint,
-      })
-      throw requestError
-    }
+    if (requestError) throw requestError
     setTasks((current) => [data as Task, ...current])
     return data as Task
   }, [user])

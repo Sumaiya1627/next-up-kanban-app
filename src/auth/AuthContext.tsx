@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
@@ -15,6 +16,7 @@ type AuthContextValue = {
   user: AuthUser | null
   session: Session | null
   profile: Profile | null
+  profileError: string | null
   loading: boolean
   signUp: (fullName: string, email: string, password: string) => Promise<{ confirmed: boolean }>
   signIn: (email: string, password: string, remember: boolean) => Promise<void>
@@ -34,22 +36,40 @@ function ensureConfigured() {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
+  const [profileError, setProfileError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
+  const profileRequestId = useRef(0)
+  const authEventVersion = useRef(0)
 
   const fetchProfile = useCallback(async (userId: string) => {
-    const { data } = await supabase
+    const requestId = ++profileRequestId.current
+    setProfile(null)
+    setProfileError(null)
+    const { data, error } = await supabase
       .from('profiles')
-      .select('*')
+      .select('id, full_name, avatar_url')
       .eq('id', userId)
       .maybeSingle()
+    if (requestId !== profileRequestId.current) return
+    if (error) {
+      setProfile(null)
+      setProfileError('Could not load your profile. Please try again.')
+      return
+    }
     setProfile((data as Profile | null) ?? null)
   }, [])
 
   useEffect(() => {
     let active = true
 
-    supabase.auth.getSession().then(({ data }) => {
-      if (!active) return
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (!active || authEventVersion.current !== 0) return
+      if (error) {
+        setSession(null)
+        setProfileError('Could not restore your session. Please sign in again.')
+        setLoading(false)
+        return
+      }
       setSession(data.session)
       if (data.session?.user) {
         void fetchProfile(data.session.user.id)
@@ -60,16 +80,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      authEventVersion.current += 1
       setSession(nextSession)
+      setLoading(false)
       if (nextSession?.user) {
         void fetchProfile(nextSession.user.id)
       } else {
+        profileRequestId.current += 1
         setProfile(null)
+        setProfileError(null)
       }
     })
 
     return () => {
       active = false
+      profileRequestId.current += 1
       subscription.unsubscribe()
     }
   }, [fetchProfile])
@@ -78,6 +103,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user: session?.user ?? null,
     session,
     profile,
+    profileError,
     loading,
     async signUp(fullName, email, password) {
       ensureConfigured()
@@ -113,7 +139,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { error } = await supabase.auth.updateUser({ password })
       if (error) throw error
     },
-  }), [loading, profile, session])
+  }), [loading, profile, profileError, session])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

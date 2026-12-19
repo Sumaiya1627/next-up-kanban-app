@@ -53,72 +53,72 @@ export default function DashboardPage() {
   }
 
   const cards = [
-    { label: 'Total tasks', value: total, icon: 'grid', surface: 'bg-[#E9E8F8]' },
-    { label: 'Completed', value: completed, icon: 'check', surface: 'bg-[#8DB9F0]/25' },
-    { label: 'In progress', value: inProgress, icon: 'clock', surface: 'bg-[#F5B69E]/25' },
-    { label: 'Overdue', value: overdue, icon: 'calendar', surface: 'bg-[#F5B69E]/40' },
+    { label: 'Total tasks', value: total, icon: 'grid', surface: 'bg-[#420D4B]' },
+    { label: 'Completed', value: completed, icon: 'check', surface: 'bg-[#6667AB]' },
+    { label: 'In progress', value: inProgress, icon: 'clock', surface: 'bg-[#7B337E]' },
+    { label: 'Overdue', value: overdue, icon: 'calendar', surface: 'bg-[#420D4B]' },
   ]
 
   return (
     <div className="page-enter space-y-6">
       <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-medium text-slate-500">{new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())}</p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">Good day, {String(name)}</h1>
-          <p className="mt-2 text-sm text-slate-500">Here&apos;s what deserves your attention today.</p>
+          <p className="text-sm font-medium text-[#F5D5E0]/70">{new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())}</p>
+          <h1 className="script-accent mt-1 text-4xl tracking-tight text-[#F5D5E0]">Good day, {String(name)}</h1>
+          <p className="mt-2 text-sm text-[#F5D5E0]/70">Here&apos;s what deserves your attention today.</p>
         </div>
-        <button type="button" onClick={() => setCreateOpen(true)} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#8DB9F0] px-4 text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:brightness-[0.98]">
+        <button type="button" onClick={() => setCreateOpen(true)} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#6667AB] px-4 text-sm font-semibold text-[#210635] transition hover:-translate-y-0.5 hover:bg-[#F5D5E0]">
           <Icon name="plus" /> Create task
         </button>
       </section>
 
-      {error && <div role="alert" className="rounded-xl border border-[#F5B69E] bg-white px-4 py-3 text-sm text-slate-700">{error}</div>}
+      {error && <div role="alert" className="rounded-xl border border-[#F5D5E0]/20 bg-[#420D4B] px-4 py-3 text-sm text-[#F5D5E0]">{error}</div>}
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         {cards.map((card) => (
-          <article key={card.label} className="card-enter rounded-2xl border border-slate-100 bg-white p-4 shadow-[0_8px_30px_rgba(15,23,42,0.04)] sm:p-5">
+          <article key={card.label} className="card-enter rounded-2xl border border-[#F5D5E0]/10 bg-[#420D4B]/95 p-4 sm:p-5">
             <div className={`grid h-10 w-10 place-items-center rounded-xl ${card.surface}`}>
-              <Icon name={card.icon} className="h-5 w-5 text-slate-700" />
+              <Icon name={card.icon} className="h-5 w-5 text-[#F5D5E0]" />
             </div>
-            <p className="mt-5 text-3xl font-semibold tracking-tight text-slate-900">{loading ? '—' : <CountUp value={card.value} />}</p>
-            <p className="mt-1 text-sm font-medium text-slate-500">{card.label}</p>
+            <p className="mt-5 text-3xl font-medium tracking-tight text-[#F5D5E0]">{loading ? '—' : <CountUp value={card.value} />}</p>
+            <p className="mt-1 text-sm font-medium text-[#F5D5E0]/70">{card.label}</p>
           </article>
         ))}
       </section>
 
       <section className="grid gap-4 xl:grid-cols-[1.35fr_0.65fr]">
-        <article className="rounded-2xl border border-slate-100 bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)] sm:p-6">
+        <article className="rounded-2xl border border-[#F5D5E0]/10 bg-[#420D4B]/95 p-5 sm:p-6">
           <div className="flex items-center justify-between">
-            <div><p className="text-sm font-medium text-slate-500">Productivity overview</p><h2 className="mt-1 text-xl font-semibold text-slate-900">{completion}% complete</h2></div>
-            <div className="grid h-12 w-12 place-items-center rounded-full" style={{ background: `conic-gradient(#8DB9F0 ${completion}%, #E9E8F8 ${completion}% 100%)` }}>
-              <div className="h-9 w-9 rounded-full bg-white" />
+            <div><p className="text-sm font-medium text-[#F5D5E0]/70">Productivity overview</p><h2 className="mt-1 text-xl font-medium text-[#F5D5E0]">{completion}% complete</h2></div>
+            <div className="grid h-12 w-12 place-items-center rounded-full" style={{ background: `conic-gradient(#6667AB ${completion}%, #420D4B ${completion}% 100%)` }}>
+              <div className="h-9 w-9 rounded-full bg-[#420D4B]" />
             </div>
           </div>
-          <div className="mt-7 h-3 overflow-hidden rounded-full bg-[#E9E8F8]">
-            <div className="progress-enter h-full rounded-full bg-[#8DB9F0]" style={{ width: `${completion}%` }} />
+          <div className="mt-7 h-3 overflow-hidden rounded-full bg-[#210635]">
+            <div className="progress-enter h-full rounded-full bg-[#6667AB]" style={{ width: `${completion}%` }} />
           </div>
           <div className="mt-5 grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-[#E9E8F8]/60 p-4"><p className="text-sm text-slate-500">Completed</p><p className="mt-1 text-xl font-semibold">{completed}</p></div>
-            <div className="rounded-xl bg-[#F5B69E]/20 p-4"><p className="text-sm text-slate-500">Pending</p><p className="mt-1 text-xl font-semibold">{total - completed}</p></div>
+            <div className="rounded-xl bg-[#210635] p-4"><p className="text-sm text-[#F5D5E0]/70">Completed</p><p className="mt-1 text-xl font-medium">{completed}</p></div>
+            <div className="rounded-xl bg-[#7B337E] p-4"><p className="text-sm text-[#F5D5E0]/70">Pending</p><p className="mt-1 text-xl font-medium">{total - completed}</p></div>
           </div>
         </article>
 
-        <article className="rounded-2xl border border-slate-100 bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)] sm:p-6">
+        <article className="rounded-2xl border border-[#F5D5E0]/10 bg-[#420D4B]/95 p-5 sm:p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-slate-900">Upcoming</h2>
-            <Link to="/tasks" className="text-sm font-semibold text-slate-500 hover:text-slate-900">View all</Link>
+            <h2 className="text-lg font-medium text-[#F5D5E0]">Upcoming</h2>
+            <Link to="/tasks" className="text-sm font-semibold text-[#6667AB] hover:text-[#F5D5E0]">View all</Link>
           </div>
           {loading ? (
             <div className="mt-4 space-y-3">{[1,2,3].map((item) => <div key={item} className="skeleton h-14 rounded-xl" />)}</div>
           ) : upcoming.length === 0 ? (
-            <div className="mt-5 rounded-xl border border-dashed border-slate-200 py-8 text-center"><p className="text-sm font-medium text-slate-700">No upcoming deadlines</p><p className="mt-1 text-xs text-slate-400">You&apos;re all caught up.</p></div>
+            <div className="mt-5 rounded-xl border border-dashed border-[#F5D5E0]/20 py-8 text-center"><p className="text-sm font-medium text-[#F5D5E0]">No upcoming deadlines</p><p className="mt-1 text-xs text-[#F5D5E0]/60">You&apos;re all caught up.</p></div>
           ) : (
             <div className="mt-4 space-y-2">
               {upcoming.map((task) => (
-                <Link key={task.id} to="/tasks" className="flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-[#E9E8F8]/60">
-                  <span className={`h-9 w-1 rounded-full ${task.priority === 'high' ? 'bg-[#F5B69E]' : task.priority === 'medium' ? 'bg-[#8DB9F0]' : 'bg-slate-300'}`} />
-                  <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-slate-800">{task.title}</p><p className={`mt-0.5 text-xs ${isOverdue(task) ? 'font-semibold text-red-600' : 'text-slate-400'}`}>{isOverdue(task) ? 'Overdue · ' : ''}{new Date(`${task.due_date}T12:00:00`).toLocaleDateString()}</p></div>
-                  <span className="rounded-full bg-slate-100 px-2 py-1 text-[11px] font-medium capitalize text-slate-500">{task.priority}</span>
+                <Link key={task.id} to="/tasks" className="flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-[#7B337E]">
+                  <span className={`h-9 w-1 rounded-full ${task.priority === 'high' ? 'bg-[#7B337E]' : task.priority === 'medium' ? 'bg-[#6667AB]' : 'bg-[#420D4B]'}`} />
+                  <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-[#F5D5E0]">{task.title}</p><p className={`mt-0.5 text-xs ${isOverdue(task) ? 'font-semibold text-[#F5D5E0]' : 'text-[#F5D5E0]/60'}`}>{isOverdue(task) ? 'Overdue · ' : ''}{new Date(`${task.due_date}T12:00:00`).toLocaleDateString()}</p></div>
+                  <span className="rounded-full bg-[#210635] px-2 py-1 text-[11px] font-medium capitalize text-[#F5D5E0]">{task.priority}</span>
                 </Link>
               ))}
             </div>

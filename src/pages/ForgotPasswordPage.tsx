@@ -34,17 +34,17 @@ export default function ForgotPasswordPage() {
   return (
     <AuthLayout>
       <div className="w-full max-w-md">
-        <h2 className="text-3xl font-semibold tracking-tight">Reset your password</h2>
-        <p className="mt-2 text-sm text-slate-500">Enter your email and we&apos;ll send you a reset link.</p>
+        <h2 className="text-3xl font-medium tracking-tight text-[#F5D5E0]">Reset your password</h2>
+        <p className="mt-2 text-sm text-[#F5D5E0]/70">Enter your email and we&apos;ll send you a reset link.</p>
 
         <form className="mt-8 space-y-5" onSubmit={submit} noValidate>
           {error && (
-            <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div role="alert" className="rounded-lg border border-[#7B337E] bg-[#420D4B] px-4 py-3 text-sm text-[#F5D5E0]">
               {error}
             </div>
           )}
           {success && (
-            <div role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+            <div role="status" className="rounded-lg border border-[#F5D5E0]/20 bg-[#420D4B] px-4 py-3 text-sm text-[#F5D5E0]">
               {success}
             </div>
           )}
@@ -60,14 +60,14 @@ export default function ForgotPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[#8DB9F0] px-4 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:brightness-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg bg-[#6667AB] px-4 py-3 text-sm font-semibold text-[#210635] transition hover:bg-[#F5D5E0] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? 'Sending link...' : 'Send reset link'}
           </button>
         </form>
 
         <p className="mt-7 text-center text-sm">
-          <Link to="/login" className="font-semibold text-slate-800 hover:text-slate-950">
+          <Link to="/login" className="font-semibold text-[#F5D5E0] hover:text-[#6667AB]">
             Back to sign in
           </Link>
         </p>
